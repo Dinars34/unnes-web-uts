@@ -6,9 +6,10 @@
                 display: flex;
                 justify-content: center;
                 align-items: center;
-                height: 100vh;
+                min-height: 100vh;
                 background-size: cover;
                 background-image: url("https://cdn.arstechnica.net/wp-content/uploads/2023/06/bliss-update-1440x960.jpg");
+                padding: 20px;
             }
             table{
                 background-color: white;
@@ -25,10 +26,19 @@
                 padding: 10px;
                 border-radius: 5px;
             }
+            .error-message{
+                color: red;
+                font-size: 12px;
+                display: none;
+                margin-top: 5px;
+            }
+            .error-message.show{
+                display: block;
+            }
         </style>
     </head>
     <body>
-        <form>
+        <form method="POST" action="daftar.php" novalidate>
             <table>
                 <tr>
                     <td colspan="2" style="text-align: center; font-size: 24px; font-weight: bold; padding-bottom: 20px;">
@@ -37,15 +47,21 @@
                 </tr>
                 <tr>
                     <td>Nama Depan:</td>
-                    <td><input type="text" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
+                    <td><input type="text" name="nama_depan" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
                 </tr>
                 <tr>
                     <td>Nama Belakang:</td>
-                    <td><input type="text" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
+                    <td><input type="text" name="nama_belakang" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
+                </tr>
+                <tr>
+                    <td>Umur:</td>
+                    <td>
+                        <input type="number" name="umur" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;">
+                    </td>
                 </tr>
                 <tr>
                     <td>Asal Kota:</td>
-                    <td><input type="text" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
+                    <td><input type="text" name="asal_kota" required style="padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px;"></td>
                 </tr>
                 <tr>
                     <td colspan="2" style="text-align: center; padding-top: 20px;">
